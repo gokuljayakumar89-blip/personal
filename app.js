@@ -1,7 +1,8 @@
 'use strict';
 const $=id=>document.getElementById(id), store='assistant-v1';
-let data={history:[],profile:'',memories:[],correction:'',useMemory:false,model:'gemini-2.5-flash'},busy=false;
+let data={history:[],profile:'',memories:[],correction:'',useMemory:false,model:'gemini-3.5-flash-lite'},busy=false;
 try{Object.assign(data,JSON.parse(localStorage.getItem(store)||'{}'))}catch(e){}
+if(data.model==='gemini-2.5-flash')data.model='gemini-3.5-flash-lite';
 function persist(){try{localStorage.setItem(store,JSON.stringify(data))}catch(e){$('status').textContent='Storage full or unavailable; export a backup.'}}
 function render(){$('chat').replaceChildren();for(const m of data.history){const el=document.createElement('div');el.className='bubble'+(m.role==='user'?' me':'');el.textContent=m.text;$('chat').append(el)}$('chat').scrollTop=$('chat').scrollHeight}
 function info(){$('loaded').textContent='Profile: '+(data.profile?'loaded':'not loaded')+' · '+data.memories.length+' filtered memory records'}
